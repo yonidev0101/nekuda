@@ -1,0 +1,123 @@
+{
+  "id": "/",
+  "name": "נקודה · ניקוד אוטומטי ל-PDF ולתמונות",
+  "short_name": "נקודה",
+  "description": "מצלמים דף, מעלים PDF, Word או טקסט, ומקבלים אותו מנוקד באותו עיצוב בדיוק. חינם ובלי הרשמה.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/?utm_source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "צילום דף",
+      "short_name": "צילום",
+      "description": "מצלמים דף ומנקדים אותו",
+      "url": "/?action=camera&utm_source=app",
+      "icons": [
+        {
+          "src": "/app/sc-camera.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "ניקוד טקסט",
+      "short_name": "טקסט",
+      "description": "מדביקים טקסט ומקבלים אותו מנוקד",
+      "url": "/?action=text&utm_source=app",
+      "icons": [
+        {
+          "src": "/app/sc-text.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "הסרת ניקוד",
+      "short_name": "הסרה",
+      "description": "מורידים ניקוד מדף או מטקסט",
+      "url": "/?utm_source=app#remove-nikud",
+      "icons": [
+        {
+          "src": "/app/sc-remove.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/app/shot-home.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "מסך הבית: צילום דף, קובץ או טקסט"
+    },
+    {
+      "src": "/app/shot-word.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "בודקים מילה על הדף ובוחרים ניקוד"
+    },
+    {
+      "src": "/app/shot-done.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "הדף מוכן: משתפים או שומרים"
+    },
+    {
+      "src": "/app/shot-desk-home.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "מסך הבית במחשב: גוררים קובץ וממשיכים מאיפה שעצרתם"
+    },
+    {
+      "src": "/app/shot-desk-doc.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "הדף המנוקד, והמילים לבדיקה בצד"
+    }
+  ]
+}

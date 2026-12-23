@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>נקודה · ניקוד אוטומטי ל-PDF, Word, תמונות וטקסט, באותו עיצוב בדיוק</title>
+<meta name="description" content="נקודה מנקדת PDF, קובצי Word, תמונות וטקסט בעברית אוטומטית ושומרת על העיצוב המקורי: דפי עבודה, הזמנות, הצעות מחיר וכל מסמך. חינם, בלי הרשמה, והקובץ מעובד בדפדפן.">
+<meta name="author" content="YoniDev by STARTOP">
+<link rel="author" href="https://yonidev.dev">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://nekuda-gamma.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="נקודה">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://nekuda-gamma.vercel.app/">
+<meta property="og:title" content="נקודה · ניקוד אוטומטי ל-PDF ולתמונות">
+<meta property="og:description" content="מעלים PDF או תמונה ומקבלים אותם מנוקדים, באותו עיצוב בדיוק. חינם, בלי הרשמה.">
+<meta property="og:image" content="https://nekuda-gamma.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="נקודה: כל אות במקומה, כל נקודה בדיוק">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="נקודה · ניקוד אוטומטי ל-PDF ולתמונות">
+<meta name="twitter:description" content="מעלים PDF או תמונה ומקבלים אותם מנוקדים, באותו עיצוב בדיוק.">
+<meta name="twitter:image" content="https://nekuda-gamma.vercel.app/og.png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="נקודה">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"נקודה","alternateName":"Nekuda","url":"https://nekuda-gamma.vercel.app/","description":"נקודה מנקדת PDF, קובצי Word, תמונות וטקסט בעברית אוטומטית ושומרת על העיצוב המקורי: דפי עבודה, הזמנות, הצעות מחיר וכל מסמך. חינם, בלי הרשמה, והקובץ מעובד בדפדפן.","inLanguage":"he","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Organization","name":"YoniDev","url":"https://yonidev.dev","parentOrganization":{"@type":"Organization","name":"STARTOP"}}}</script>
+<script>
+document.documentElement.classList.add('js');
+try { const t = localStorage.getItem('nekuda.theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=27">
+</head>
+<body data-view="vUpload" data-op="add">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-nikud" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4-4a2 2 0 0 1 0-3L13.5 3.5a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 21z"/><path d="M21 21H7"/><path d="m8.5 9 7 7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500z"/><path d="M5 19.500A1.500 1.500 0 0 0 6.500 21H19v-3"/><path d="M9 8h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M15 7h-5a5 5 0 0 0 0 10h6"/><path d="m12 4 3 3-3 3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M9 7h5a5 5 0 0 1 0 10H8"/><path d="m12 4-3 3 3 3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.200" fill="currentColor"/><circle cx="12" cy="12" r="1.200" fill="currentColor"/><circle cx="19" cy="12" r="1.200" fill="currentColor"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="m4 7 1.500 1.500L8 6"/><path d="m4 15 1.500 1.500L8 14"/><path d="M12 7h8M12 15h8"/></symbol>
+    <symbol id="i-page" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z"/></symbol>
+    <symbol id="i-off" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v4.500h4.500"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 5h12"/><circle cx="8" cy="13" r="1.300" fill="currentColor"/><circle cx="16" cy="13" r="1.300" fill="currentColor"/><circle cx="12" cy="19" r="1.300" fill="currentColor"/></symbol>
+    <symbol id="i-word" viewBox="0 0 24 24"><path d="M9 4h6M9 20h6M12 4v16"/><path d="M4 9v6M20 9v6" opacity=".5"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4-4"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="rail">
+    <a class="brand" href="#" id="home" aria-label="נקודה, מסך הבית"><span class="mark"></span><span class="wordmark">נקודה</span></a>
+    <nav class="rail-nav" aria-label="כלים">
+      <button class="nav-i on" id="tabWork"><svg class="ic"><use href="#i-nikud"/></svg><span>ניקוד</span></button>
+      <button class="nav-i" id="tabPlain"><svg class="ic"><use href="#i-eraser"/></svg><span>הסרת ניקוד</span></button>
+      <button class="nav-i" id="tabDict"><svg class="ic"><use href="#i-book"/></svg><span>המילים שלי</span></button>
+    </nav>
+    <a class="rail-by" href="https://yonidev.dev" target="_blank" rel="noopener" aria-label="YoniDev by STARTOP, פתיחת האתר של YoniDev"><img src="brand/yonidev-light.svg" alt=""><span class="by-s" dir="ltr">by <img src="brand/startop-light.svg" alt=""></span></a>
+    <button class="nav-i rail-theme theme-btn" aria-label="החלפת מצב כהה ובהיר" title="מצב כהה או בהיר"><svg class="ic"><use href="#i-moon"/></svg></button>
+  </aside>
+
+  <main class="stage">
+    <header class="mtop">
+      <a class="mbrand" href="#" id="mHome" aria-label="נקודה, מסך הבית"><span class="mark"></span><span class="wordmark">נקודה</span></a>
+      <span class="spacer"></span>
+      <button class="ib theme-btn" aria-label="החלפת מצב כהה ובהיר"><svg class="ic"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <!-- home -->
+    <section id="vUpload" class="view page">
+      <!-- the app's home, on the phone and the computer. A dark hero whose nikud is the brand's yellow, then the week and the recent pages -->
+      <div class="ph-hero">
+        <div class="ph-top">
+          <span class="mark"></span><span class="wordmark">נקודה</span>
+          <span class="spacer"></span>
+          <button class="ph-inst inst-btn hidden" id="instTop"><svg class="ic"><use href="#i-down"/></svg>התקנה</button>
+          <div class="ph-op" role="group" aria-label="מה עושים">
+            <button data-op="add" aria-label="הוספת ניקוד">הוספה</button>
+            <button data-op="remove" aria-label="הסרת ניקוד">הסרה</button>
+          </div>
+        </div>
+        <h1 class="ph-title add-only"><span class="nq"><span class="nq-v">מָה נְנַקֵּד</span><span class="nq-b" aria-hidden="true">מה ננקד</span></span><br><span class="nq"><span class="nq-v">הַיּוֹם?</span><span class="nq-b" aria-hidden="true">היום?</span></span></h1>
+        <h1 class="ph-title rm-only"><span class="nq off"><span class="nq-v">מָה נָסִיר</span><span class="nq-b" aria-hidden="true">מה נסיר</span></span><br><span class="nq off"><span class="nq-v">הַיּוֹם?</span><span class="nq-b" aria-hidden="true">היום?</span></span></h1>
+        <p class="ph-sub ph-only" data-off="צלמו דף מנוקד, והניקוד יירד בלי לגעת בעיצוב">צלמו דף, והניקוד ייכנס על האותיות עצמן</p>
+        <p class="ph-sub desk-only" data-off="גוררים לכאן דף מנוקד, PDF, Word או תמונה. הניקוד יורד, והעיצוב נשאר כמו שהיה.">גוררים לכאן PDF, Word או תמונה, או מדביקים עם Ctrl+V. הניקוד נכנס לדף עצמו.</p>
+      </div>
+      <div class="wrap home">
+        <div class="resume hidden" id="resume">
+          <svg class="ic"><use href="#i-nikud"/></svg>
+          <div class="resume-t"><b id="rsName"></b><span id="rsInfo"></span></div>
+          <button class="btn ghost" id="rsClose">סגירת המסמך</button>
+          <button class="btn primary" id="rsOpen">חזרה למסמך</button>
+        </div>
+
+        <div class="ph-week hidden" id="phWeek">
+          <div class="ph-week-t"><b id="wkWords"></b><span id="wkSub"></span></div>
+          <div class="ph-days" id="wkDays" role="img"></div>
+        </div>
+        <div class="ph-first hidden" id="phFirst">
+          <span class="ph-first-i"><svg class="ic mob"><use href="#i-cam"/></svg><svg class="ic desk"><use href="#i-page"/></svg></span>
+          <div><p><b>בפעם הראשונה?</b> רוצים לראות איך זה עובד, בלי לחפש קובץ?</p><button class="btn sample-go" id="sampleGo">נסו עם דף לדוגמה</button></div>
+        </div>
+        <section class="ph-rec hidden" id="phRec">
+          <div class="ph-rec-h"><h2>ממשיכים מאיפה שעצרת</h2><button class="linkish" id="phRecAll">הכול</button></div>
+          <div class="ph-cards" id="phCards"></div>
+        </section>
+
+        <div class="home-grid">
+          <div class="home-main">
+            <h1 class="add-only"><span class="hl"><span class="b">מעלים דף.</span><span class="v" aria-hidden="true">מַעֲלִים דַּף.</span></span><br><span class="hl"><span class="b">מקבלים אותו מנוקד.</span><span class="v" aria-hidden="true">מְקַבְּלִים אוֹתוֹ מְנוּקָּד.</span></span></h1>
+            <h1 class="rm-only"><span class="hl"><span class="b" aria-hidden="true">מַעֲלִים דַּף מְנוּקָּד.</span><span class="v">מעלים דף מנוקד.</span></span><br><span class="hl"><span class="b" aria-hidden="true">מְקַבְּלִים אוֹתוֹ בְּלִי נִקּוּד.</span><span class="v">מקבלים אותו בלי ניקוד.</span></span></h1>
+            <p class="lead" data-off="PDF, Word, תמונה או צילום של דף. הניקוד יורד, והעיצוב נשאר בדיוק כמו שהיה.">PDF, Word, תמונה או צילום של דף. הניקוד נכנס למקום, והעיצוב נשאר בדיוק כמו שהיה.</p>
+            <div class="seg src-seg" id="srcSeg"><button data-v="file" class="on">קובץ</button><button data-v="text">טקסט</button></div>
+            <div id="srcFile">
+            <label class="drop" id="drop">
+              <input type="file" id="file" multiple accept="application/pdf,.pdf,.docx,.txt,text/plain,image/jpeg,image/png,image/webp,image/bmp,image/tiff" hidden>
+              <svg class="ic drop-ic"><use href="#i-up"/></svg>
+              <span class="drop-t"><b><span class="desk">גררו לכאן PDF, Word או תמונות</span><span class="mob">בחרו PDF, Word או תמונות</span></b><span>גם סריקות וכמה תמונות יחד<span class="desk">. אפשר גם להדביק צילום מסך (Ctrl+V)</span></span></span>
+              <span class="btn primary">בחירת קובץ</span>
+            </label>
+            <label class="btn cam mob"><input type="file" id="fileCam" accept="image/*" capture="environment" hidden><svg class="ic"><use href="#i-cam"/></svg>צילום דף במצלמה</label>
+            </div>
+            <div class="txt-box hidden" id="srcText" aria-labelledby="txtSheetT">
+              <div class="sheet-h"><i class="grip" aria-hidden="true"></i><h2 id="txtSheetT" data-off="טקסט להסרת ניקוד">טקסט לניקוד</h2><button class="ib" id="txtClose" aria-label="סגירה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+              <textarea class="pl nk" id="txtIn" dir="rtl" placeholder="הדביקו או הקלידו כאן טקסט בעברית" data-off-ph="הדביקו או הקלידו כאן טקסט מנוקד" aria-label="טקסט לניקוד" data-off-aria="טקסט להסרת ניקוד"></textarea>
+              <div class="txt-row"><span id="txtCount"></span><button class="btn primary" id="txtGo" disabled data-off="הסרת הניקוד">ניקוד הטקסט</button></div>
+            </div>
+            <div class="home-opt add-only"><span id="spellHomeL">כתיב</span><div class="seg" id="spellHome" role="group" aria-labelledby="spellHomeL"><button data-v="male" class="on">מלא, כמו במקור</button><button data-v="haser">חסר, כמו בספרים</button></div></div>
+            <div class="err" id="upErr" role="alert"></div>
+          </div>
+
+          <div class="specimen" aria-hidden="true">
+            <div class="sheet-paper">
+              <h3>דַּף עֲבוֹדָה: חַיּוֹת הַבָּר</h3>
+              <p>הַצְּבִי הוּא אֶחָד מִבַּעֲלֵי הַחַיִּים הַיָּפִים בָּאָרֶץ. הוּא חַי בֶּהָרִים וּבַשְּׁפֵלָה, וְרָץ בִּמְהִירוּת גְּדוֹלָה.</p>
+              <p>דָּוִד <mark>בֶּן גּוּרְיוֹן</mark> אָמַר שֶׁהַנֶּגֶב הוּא הֶעָתִיד שֶׁל הַמְּדִינָה.</p>
+              <ol><li>הֵיכָן חַי הַצְּבִי?</li><li>מָה אוֹכֵל הַצְּבִי בַּחֹרֶף?</li></ol>
+            </div>
+            <div class="sp-pop add-only">
+              <small>חלופות ניקוד</small>
+              <div><span class="on">גּוּרְיוֹן</span><span>גּוּרִיּוֹן</span><span>גֻּרְיוֹן</span></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="recent hidden" id="recent">
+          <div class="recent-h"><h3>מסמכים אחרונים</h3><span>שמורים רק בדפדפן הזה</span><span class="spacer"></span><button class="btn sm ghost" id="recClear">מחיקת הכול</button><button class="ib" id="recClose" aria-label="סגירה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+          <ul id="recList"></ul>
+        </section>
+
+        <ol class="steps">
+          <li><b>מעלים</b><span data-off="קובץ מנוקד, צילום של דף או טקסט">קובץ, צילום של דף או טקסט</span></li>
+          <li><b>בודקים</b><span data-off="את הדף, ומתקנים אם צריך">רק את המילים שסומנו</span></li>
+          <li><b>מורידים</b><span>באותו עיצוב, או כטקסט להעתקה</span></li>
+        </ol>
+        <p class="privacy" data-off="חינם ובלי הרשמה. הקובץ והטקסט נשארים בדפדפן שלכם. רק בסריקות, תמונת העמוד נשלחת לזיהוי טקסט ב-Google ואינה נשמרת. הניקוד וסימני הטעמים יורדים, והמקף העברי (־) נשאר. נספרים רק נתוני שימוש אנונימיים, בלי תוכן המסמך ובלי עוגיות.">חינם ובלי הרשמה. הקובץ עצמו נשאר בדפדפן שלכם, ורק הטקסט נשלח לניקוד. בסריקות, תמונת העמוד נשלחת לזיהוי טקסט ב-Google ואינה נשמרת. נספרים רק נתוני שימוש אנונימיים, בלי תוכן המסמך ובלי עוגיות.</p>
+        <footer class="foot">
+          <span class="add-only">ניקוד באמצעות <a href="https://nakdan.dicta.org.il" target="_blank" rel="noopener">Dicta</a></span>
+          <span class="engine hidden" id="engine"></span>
+          <nav class="legal" aria-label="מידע על האתר"><a href="/privacy">פרטיות</a><a href="/terms">תנאי שימוש</a><a href="/accessibility">נגישות</a><a href="https://yonidev.dev/contact" target="_blank" rel="noopener">משוב</a></nav>
+          <a class="by" href="https://yonidev.dev" target="_blank" rel="noopener" aria-label="YoniDev by STARTOP, פתיחת האתר של YoniDev"><img class="l" src="brand/yonidev.svg" alt=""><img class="d" src="brand/yonidev-light.svg" alt=""><span class="by-s" dir="ltr">by <img class="l" src="brand/startop.svg" alt=""><img class="d" src="brand/startop-light.svg" alt=""></span></a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- processing -->
+    <section id="vProc" class="view proc hidden">
+      <div class="proc-box" aria-live="polite">
+        <div class="proc-thumb hidden" id="procThumb"><img id="procImg" alt=""><i></i></div>
+        <div class="proc-ph ph-only" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><i></i></div>
+        <div class="fname" id="procName"></div>
+        <ol class="proc-steps" id="procSteps">
+          <li data-s="read">קריאת הקובץ</li>
+          <li data-s="ocr" class="hidden">זיהוי הטקסט</li>
+          <li data-s="nik" data-off="הסרת ניקוד">הוספת ניקוד</li>
+        </ol>
+        <div class="track"><div id="barFill"></div></div>
+        <div class="proc-sub"><span id="procTxt">פותחים את הקובץ</span><span class="pct" id="procPct"></span></div>
+        <button class="btn ghost proc-x" id="procCancel">ביטול</button>
+      </div>
+    </section>
+
+    <!-- workspace -->
+    <!-- the workspace has three fixed areas: the bar (the whole document), the surface (the document itself: its page or its text)
+         and one side panel (the review, or the document's settings). A word opens next to itself. -->
+    <section id="vEdit" class="view ws hidden" data-view="text" data-side="rv">
+      <header class="wbar">
+        <button class="ib" id="backBtn" aria-label="חזרה למסך הבית" title="חזרה למסך הבית"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <div class="wfile"><b id="fname"></b><span class="status-msg" id="renderMsg" aria-live="polite"></span></div>
+        <div class="seg vseg" id="viewSeg" role="group" aria-label="תצוגת המסמך"><button data-v="pg" aria-pressed="true"><svg class="ic"><use href="#i-page"/></svg>דף</button><button data-v="text" aria-pressed="false"><svg class="ic"><use href="#i-text"/></svg>טקסט</button></div>
+        <div class="wtools">
+          <button class="ib" id="findBtn" aria-label="חיפוש והחלפה" title="חיפוש והחלפה (Ctrl+F)"><svg class="ic"><use href="#i-search"/></svg></button>
+          <button class="ib" id="undoBtn" aria-label="ביטול פעולה" title="ביטול פעולה (Ctrl+Z)" disabled><svg class="ic"><use href="#i-undo"/></svg></button>
+          <button class="ib desk" id="redoBtn" aria-label="ביצוע מחדש" title="ביצוע מחדש (Ctrl+Y)" disabled><svg class="ic"><use href="#i-redo"/></svg></button>
+          <button class="ib" id="stBtn" aria-label="הגדרות המסמך" title="הגדרות המסמך" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg></button>
+        </div>
+        <div class="split">
+          <button class="btn primary" id="dlBtn"><svg class="ic desk"><use href="#i-down"/></svg><svg class="ic mob"><use href="#i-check"/></svg><span class="mob">סיום</span><span class="desk">הורדת <span id="dlFmt">PDF</span></span></button>
+          <button class="btn primary" id="exBtn" aria-label="עוד אפשרויות הורדה" aria-haspopup="menu"><svg class="ic"><use href="#i-caret"/></svg></button>
+        </div>
+      </header>
+
+      <div class="ws-note hidden" id="wsNote" role="status"><span id="wsNoteT"></span><button class="ib" id="wsNoteX" aria-label="סגירת ההודעה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+
+      <div class="p-text" id="pText">
+        <div class="find hidden" id="find">
+          <div class="find-row">
+            <input type="text" id="fdQ" placeholder="חיפוש בטקסט, אפשר בלי ניקוד" aria-label="חיפוש בטקסט">
+            <span class="val" id="fdN"></span>
+            <button class="ib" id="fdPrev" aria-label="התוצאה הקודמת"><svg class="ic"><use href="#i-prev"/></svg></button>
+            <button class="ib" id="fdNext" aria-label="התוצאה הבאה"><svg class="ic"><use href="#i-next"/></svg></button>
+            <button class="btn sm ghost" id="fdRepT">החלפה</button>
+            <button class="ib" id="fdClose" aria-label="סגירת החיפוש"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="find-row hidden" id="fdRep">
+            <input type="text" id="fdR" placeholder="להחליף ב..." aria-label="טקסט חדש">
+            <button class="btn sm primary" id="fdAll">החלפת הכול</button>
+          </div>
+        </div>
+        <div id="cards"></div>
+      </div>
+
+      <!-- side panel: the review -->
+      <div class="p-rv" id="pRv">
+        <div class="side-h mob-only"><h2>בדיקה</h2><button class="ib" id="rvClose" aria-label="סגירת הבדיקה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        <div class="rv-head">
+          <div class="rv-count"><b id="rvLeft">0</b><span id="rvLeftLbl">מילים לבדיקה</span></div>
+          <div class="dots" id="rvDots" aria-hidden="true"></div>
+          <p class="rv-note hidden" id="ocrNote">הטקסט זוהה מתוך תמונה, אז כדאי לעבור על המילים המסומנות.</p>
+          <div class="rv-acts" id="rvActs">
+            <button class="btn primary" id="nextUnsure">המילה הבאה<span class="kbd inv">N</span></button>
+          </div>
+        </div>
+        <ul class="rv-list" id="rvList"></ul>
+        <div class="rv-empty hidden" id="rvEmpty">
+          <span class="done-dot"><svg class="ic"><use href="#i-check"/></svg></span>
+          <b id="rvEmptyT"></b>
+          <span id="rvEmptyS"></span>
+          <button class="btn primary" id="rvDl"><svg class="ic"><use href="#i-down"/></svg><span id="rvDlT">הורדה</span></button>
+        </div>
+        <div class="rv-foot" id="rvFoot">
+          <div class="rv-skip hidden" id="rvSkip"><b id="rvSkipT"></b><span>אין בהן מקום לניקוד, או שהן לא ברורות מספיק.</span><button class="btn sm" id="rvSkipGo">הוספה ידנית</button></div>
+          <button class="btn sm ghost" id="okAll">סימון הכול כנכון</button>
+        </div>
+      </div>
+
+      <!-- side panel: the document's settings, by how often they are needed -->
+      <div class="p-st" id="pSt">
+        <div class="side-h"><h2>הגדרות המסמך</h2><button class="ib" id="stClose" aria-label="סגירת ההגדרות"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        <div class="st-body">
+        <div class="sec add-only">
+          <h5>כתיב</h5>
+          <div class="seg full" id="spellSeg"><button data-v="male" class="on">מלא, כמו במקור</button><button data-v="haser">חסר, כמו בספרים</button></div>
+          <p class="hint">כתיב מלא שומר על אותיות המסמך (<span class="nk">לֶאֱסוֹף</span>). כתיב חסר מוריד אמות קריאה, כמקובל בספרים מנוקדים (<span class="nk">לֶאֱסֹף</span>).</p>
+        </div>
+        <div class="sec" id="modeRow">
+          <h5>סוג המסמך</h5>
+          <div class="seg full" id="modeSeg"><button data-v="generic">כל עיצוב</button><button data-v="worksheet">דף עבודה</button></div>
+          <p class="hint">"כל עיצוב" מנקד כל שורה במקומה. "דף עבודה" מתאים לדפי קריאה עם שאלות, ומחלק לכותרת, קטע ושאלות. החלפה מנקדת את המסמך מחדש.</p>
+        </div>
+        <div class="sec">
+          <h5 data-off="ממה להסיר ניקוד">מה לנקד</h5>
+          <div class="ws-only">
+            <label class="row-sw"><span>כותרות</span><input type="checkbox" class="sw" id="oTitle" checked></label>
+            <label class="row-sw"><span>קטעי קריאה</span><input type="checkbox" class="sw" id="oBody" checked></label>
+            <label class="row-sw"><span>שאלות</span><input type="checkbox" class="sw" id="oQ" checked></label>
+          </div>
+          <div class="gen-only row-btns"><button class="btn sm" id="allOn" data-off="מכל הטקסט">לנקד הכול</button><button class="btn sm" id="allOff" data-off="לא להסיר בכלל">לא לנקד כלום</button></div>
+          <p class="hint">שורה אחת מכבים מהתפריט שלידה, בתצוגת הטקסט.</p>
+        </div>
+        <div class="sec hidden add-only" id="ovRow">
+          <h5>תמונה וסריקה</h5>
+          <label class="row-sw"><span>לשמור על הטקסט המקורי</span><input type="checkbox" class="sw" id="oKeep" checked></label>
+          <p class="hint">הניקוד מתווסף על האותיות של התמונה, והגופן, הלוגו והרקע נשארים כמו שהם. אם הניקוד לא יושב טוב, למשל בצילום לא חד, כבו את האפשרות והטקסט ייכתב מחדש.</p>
+        </div>
+        <div class="sec" id="scaleRow">
+          <h5 data-off="גודל הטקסט">גודל הטקסט המנוקד</h5>
+          <div class="row-range"><input type="range" id="oScale" min="80" max="110" value="100" aria-label="גודל הטקסט המנוקד" data-off-aria="גודל הטקסט"><span class="val" id="oScaleV">100%</span></div>
+          <p class="hint" data-off="הקטנה קלה עוזרת כשהטקסט לא נכנס במקום.">הקטנה קלה עוזרת כשהניקוד לא נכנס במקום.</p>
+        </div>
+        <div class="sec add-only">
+          <h5>תצוגה</h5>
+          <label class="row-sw"><span>סימון מילים לבדיקה</span><input type="checkbox" class="sw" id="oMarks" checked></label>
+        </div>
+        <div class="sec">
+          <button class="btn sm danger" id="resetAll">איפוס כל התיקונים במסמך</button>
+        </div>
+        <div class="sec"><a class="by" href="https://yonidev.dev" target="_blank" rel="noopener" aria-label="YoniDev by STARTOP, פתיחת האתר של YoniDev"><img class="l" src="brand/yonidev.svg" alt=""><img class="d" src="brand/yonidev-light.svg" alt=""><span class="by-s" dir="ltr">by <img class="l" src="brand/startop.svg" alt=""><img class="d" src="brand/startop-light.svg" alt=""></span></a></div>
+        </div>
+      </div>
+
+      <!-- page preview -->
+      <div class="p-page" id="pPage">
+        <div class="pv-top">
+          <div class="seg"><button id="pvOrig">מקור</button><button id="pvOut" class="on" data-off="בלי ניקוד">מנוקד</button></div>
+          <span class="spacer"></span>
+          <button class="btn sm hidden" id="pvEdit"><svg class="ic"><use href="#i-edit"/></svg><span id="pvEditT">עריכה על התמונה</span></button>
+          <button class="ib" id="pvZoomOut" aria-label="הקטנה" title="הקטנה"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <span class="val" id="pvZoomV">100%</span>
+          <button class="ib" id="pvZoomIn" aria-label="הגדלה" title="הגדלה"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="pv-scroll" id="pvScroll" tabindex="0" role="region" aria-label="תצוגת הדף">
+          <div class="pv-sheet" id="pvSheet"><img id="pvImg" alt="תצוגה מקדימה של העמוד"><div class="pv-flags" id="pvFlags"></div><div class="pv-hl hidden" id="pvHl"></div><div class="cv-float hidden" id="cvFloat" role="toolbar" aria-label="פעולות מהירות"><button id="cvFWord">המילה</button><button id="cvDup">שכפול</button><button id="cvDel" aria-label="מחיקה"><svg class="ic"><use href="#i-x"/></svg><span>מחיקה</span></button></div><svg class="cv hidden" id="cv" aria-label="הניקוד על התמונה"></svg></div>
+        </div>
+        <div class="cvbar hidden" id="cvBar">
+          <!-- nothing selected: add, select many, compare -->
+          <div class="cv-ctx" id="cvIdle">
+            <p class="cv-say" id="cvIdleSay">לחצו על סימן, על אות או על טקסט כדי לערוך אותם. לחיצה ארוכה על מילה פותחת אותה.</p>
+            <div class="cv-row">
+              <button class="cv-btn" id="cvAdd" aria-haspopup="dialog"><svg class="ic"><use href="#i-plus"/></svg><span>הוספה</span></button>
+              <button class="cv-btn" id="cvMulti"><svg class="ic"><use href="#i-area"/></svg><span>בחירה מרובה</span></button>
+              <button class="cv-btn" id="cvPeek"><svg class="ic"><use href="#i-eye"/></svg><span>החזיקו להשוואה</span></button>
+            </div>
+          </div>
+          <!-- marks: the selection's bar, and one panel at a time above it -->
+          <div class="cv-ctx hidden" id="cvNik">
+            <p class="cv-say" id="cvSay" role="status"></p>
+            <div class="cv-panel" id="cvPanelMark"><div class="cv-pal" id="cvPal" role="toolbar" aria-label="סימני ניקוד"></div></div>
+            <div class="cv-panel hidden" id="cvPanelSize">
+              <div class="cv-sizer">
+                <button class="ib" id="cvSmall" aria-label="הקטנה"><svg class="ic"><use href="#i-minus"/></svg></button>
+                <input type="range" id="cvSizeR" min="40" max="300" step="5" value="100" aria-label="גודל">
+                <button class="ib" id="cvBig" aria-label="הגדלה"><svg class="ic"><use href="#i-plus"/></svg></button>
+                <span class="val" id="cvSizeT" aria-live="polite">100%</span>
+              </div>
+            </div>
+            <div class="cv-panel hidden" id="cvPanelPos">
+              <div class="cv-row">
+                <span class="cv-pad" dir="ltr" id="cvPad">
+                  <button class="ib" data-n="-1,0" aria-label="הזזה שמאלה"><svg class="ic" style="transform:rotate(90deg)"><use href="#i-caret"/></svg></button>
+                  <button class="ib" data-n="0,-1" aria-label="הזזה למעלה"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-caret"/></svg></button>
+                  <button class="ib" data-n="0,1" aria-label="הזזה למטה"><svg class="ic"><use href="#i-caret"/></svg></button>
+                  <button class="ib" data-n="1,0" aria-label="הזזה ימינה"><svg class="ic" style="transform:rotate(-90deg)"><use href="#i-caret"/></svg></button>
+                </span>
+                <button class="btn sm" id="cvAuto">למקום האוטומטי</button>
+                <button class="btn sm ghost" id="cvLine">איפוס השורה</button>
+              </div>
+            </div>
+            <div class="cv-tabs hidden" id="cvMarkTabs" role="toolbar" aria-label="עריכת הסימנים שנבחרו">
+              <button data-panel="mark"><svg class="ic"><use href="#i-dots"/></svg><span>סימן</span></button>
+              <button data-panel="size"><svg class="ic"><use href="#i-full"/></svg><span>גודל</span></button>
+              <button id="cvColL"><i class="sw-dot" id="cvColDot"></i><span>צבע</span></button>
+              <button data-panel="pos"><svg class="ic"><use href="#i-sliders"/></svg><span>מיקום</span></button>
+              <button id="cvSelLine"><svg class="ic"><use href="#i-text"/></svg><span>כל השורה</span></button>
+            </div>
+          </div>
+          <div class="cv-ctx hidden" id="cvWordP">
+            <p class="cv-say" id="cvWordSay" role="status"></p>
+            <div class="cv-form hidden" id="cvWordF">
+              <input type="text" id="cvWordIn" dir="rtl" aria-label="המילה הנכונה" autocomplete="off">
+              <button class="btn primary" id="cvFix" title="המילה נקראה לא נכון: התמונה נשארת, והניקוד מתעדכן">תיקון הקריאה</button>
+              <button class="btn" id="cvRep" title="מכסה את המילה בתמונה וכותב במקומה מילה חדשה">החלפה בתמונה</button>
+            </div>
+            <button class="btn sm ghost cv-back" data-back>סיום</button>
+          </div>
+          <div class="cv-ctx hidden" id="cvTextP">
+            <p class="cv-say" id="cvTextSay" role="status"></p>
+            <div class="cv-form hidden" id="cvTextF"><textarea id="cvTextIn" dir="rtl" rows="1" aria-label="הטקסט"></textarea></div>
+            <div class="cv-tabs hidden" id="cvObjAct" role="toolbar" aria-label="עריכת הטקסט">
+              <span class="cv-size" id="cvObjSize"><button class="ib" id="cvObjSmall" aria-label="הקטנת הטקסט"><svg class="ic"><use href="#i-minus"/></svg></button><span>גודל</span><button class="ib" id="cvObjBig" aria-label="הגדלת הטקסט"><svg class="ic"><use href="#i-plus"/></svg></button></span>
+              <button class="cv-b" id="cvBold" aria-label="מודגש"><b>B</b><span>מודגש</span></button>
+              <button id="cvObjColB" aria-label="צבע"><i class="sw-dot" id="cvObjColDot"></i><span>צבע</span></button>
+              <label id="cvNikL"><input type="checkbox" id="cvNikOn" checked><span>ניקוד</span></label>
+            </div>
+            <button class="btn sm ghost cv-back hidden" data-back id="cvTextBack">ביטול</button>
+          </div>
+          <div class="cv-ctx hidden" id="cvAreaP">
+            <p class="cv-say" id="cvAreaSay" role="status"></p>
+            <div class="cv-row hidden" id="cvAreaF">
+              <button class="btn sm primary" id="cvScan">סריקה וניקוד</button>
+              <button class="btn sm" id="cvPickA">בחירת הסימנים</button>
+              <button class="btn sm" id="cvCover">כיסוי בצבע הרקע</button>
+            </div>
+            <button class="btn sm ghost cv-back" data-back id="cvAreaX">ביטול</button>
+          </div>
+        </div>
+        <div class="pv-nav">
+          <button class="ib" id="pvPrev" aria-label="העמוד הקודם"><svg class="ic"><use href="#i-prev"/></svg></button>
+          <span id="pvLbl"></span>
+          <button class="ib" id="pvNext" aria-label="העמוד הבא"><svg class="ic"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+
+      <div class="pop hidden" id="pop" tabindex="-1" role="dialog" aria-label="עריכת מילה"></div>
+
+      <!-- phone only: one bar, the review and its next step -->
+      <div class="rvbar" id="rvBar">
+        <button class="rvbar-t" id="rbList" aria-label="רשימת המילים לבדיקה"><svg class="ic"><use href="#i-list"/></svg><b id="rbLeft"></b><span class="rb-track"><i id="rbFill"></i></span></button>
+        <button class="btn primary" id="rbNext">המילה הבאה</button>
+      </div>
+    </section>
+
+    <!-- dictionary -->
+    <section id="vDict" class="view page hidden">
+      <div class="wrap">
+        <div class="page-head">
+          <div><h2>המילים שלי <em class="count big" id="dCount"></em></h2><p>מילים שתמיד ינוקדו כפי שקבעתם, בכל מסמך. שימושי בעיקר לשמות. כותבים את המילה בדיוק כמו במסמך, כולל אותיות שימוש (למשל "בברצלונה").</p></div>
+        </div>
+        <div class="dict-add">
+          <input type="text" id="dWord" placeholder="מילה, כמו במסמך" aria-label="מילה, כמו במסמך">
+          <input type="text" id="dVoc" class="nk" placeholder="ניקוד נכון" aria-label="ניקוד נכון">
+          <button class="btn primary" id="dAdd"><svg class="ic"><use href="#i-plus"/></svg>הוספה</button>
+        </div>
+        <div class="dict-bar">
+          <div class="search"><svg class="ic"><use href="#i-search"/></svg><input type="text" id="dSearch" placeholder="חיפוש במילון" aria-label="חיפוש במילון"></div>
+          <button class="btn sm" id="dExport">ייצוא</button>
+          <label class="btn sm">ייבוא<input type="file" id="dImport" accept="application/json" hidden></label>
+        </div>
+        <div class="list" id="dRows"></div>
+        <div class="dict-tools">
+          <p class="hint">המילון שמור בדפדפן הזה. כדי להעביר אותו למחשב אחר: ייצוא כאן, וייבוא שם.</p>
+          <button class="btn sm ghost danger" id="dReset">חזרה למילון ברירת המחדל</button>
+        </div>
+        <footer class="foot"><a class="by" href="https://yonidev.dev" target="_blank" rel="noopener" aria-label="YoniDev by STARTOP, פתיחת האתר של YoniDev"><img class="l" src="brand/yonidev.svg" alt=""><img class="d" src="brand/yonidev-light.svg" alt=""><span class="by-s" dir="ltr">by <img class="l" src="brand/startop.svg" alt=""><img class="d" src="brand/startop-light.svg" alt=""></span></a></footer>
+      </div>
+    </section>
+    <!-- the app's bar, on the phone and the computer. Actions, not pages: the yellow dot takes a picture, or on the computer opens a file -->
+    <nav class="dock" id="dock" aria-label="פעולות">
+      <button id="dkText"><svg class="ic"><use href="#i-text"/></svg><span>טקסט</span></button>
+      <button id="dkFile"><svg class="ic mob"><use href="#i-file"/></svg><svg class="ic desk"><use href="#i-eraser"/></svg><span class="mob">קובץ</span><span class="desk" id="dkOpT">הסרת ניקוד</span></button>
+      <button id="dkCam" class="dk-cam" aria-label="צילום דף"><svg class="ic mob"><use href="#i-cam"/></svg><svg class="ic desk"><use href="#i-up"/></svg></button>
+      <button id="dkDict"><svg class="ic"><use href="#i-book"/></svg><span>המילים שלי</span></button>
+      <button id="dkSet" aria-haspopup="dialog"><svg class="ic"><use href="#i-sliders"/></svg><span>הגדרות</span></button>
+    </nav>
+  </main>
+</div>
+
+<!-- sheets: on the phone each one rises from the bottom, over a dimmed screen -->
+<div class="sheet-scrim hidden" id="sheetScrim"></div>
+
+<!-- the editor's "+": what can be added to the picture -->
+<div class="sheet hidden" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="addT">
+  <div class="sheet-h"><i class="grip" aria-hidden="true"></i><h2 id="addT">הוספה לתמונה</h2><button class="ib" data-close aria-label="סגירה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-b">
+    <button class="set-row add-row" data-add="mark"><span class="add-i nk">בָ</span><span><b>סימן ניקוד</b><small>בוחרים סימן ולוחצים על אות או על מקום בתמונה</small></span></button>
+    <button class="set-row add-row" data-add="text"><span class="add-i"><svg class="ic"><use href="#i-type"/></svg></span><span><b>טקסט</b><small>כותבים מילים חדשות על התמונה, עם ניקוד</small></span></button>
+    <button class="set-row add-row" data-add="area"><span class="add-i"><svg class="ic"><use href="#i-area"/></svg></span><span><b>אזור בתמונה</b><small>סריקה וניקוד של חלק מהדף, או כיסוי שלו</small></span></button>
+  </div>
+</div>
+
+<!-- after a picture: crop to the page, turn it, add pages -->
+<div class="sheet full hidden shot" id="shotSheet" role="dialog" aria-modal="true" aria-labelledby="shotT">
+  <div class="shot-top"><button class="btn ghost" id="shotX">ביטול</button><b id="shotT">הכנת הצילום</b><span class="shot-sp"></span></div>
+  <div class="shot-stage" id="shotStage"><canvas id="shotCv"></canvas><div class="shot-crop" id="shotCrop"><i data-c="0"></i><i data-c="1"></i><i data-c="2"></i><i data-c="3"></i></div></div>
+  <div class="shot-tools">
+    <button id="shotRot"><svg class="ic"><use href="#i-restore"/></svg><span>סיבוב</span></button>
+    <button id="shotFull"><svg class="ic"><use href="#i-area"/></svg><span>כל התמונה</span></button>
+    <button id="shotDel"><svg class="ic"><use href="#i-x"/></svg><span>מחיקת הדף</span></button>
+  </div>
+  <div class="shot-pages" id="shotPages"></div>
+  <div class="shot-foot"><button class="btn primary big" id="shotGo">המשך</button></div>
+  <input type="file" id="shotMore" accept="image/*" multiple hidden>
+  <input type="file" id="shotMoreCam" accept="image/*" capture="environment" hidden>
+</div>
+
+<!-- the first visit: three screens, then a sample page or the app -->
+<div class="sheet full hidden" id="introSheet" role="dialog" aria-modal="true" aria-label="היכרות עם נקודה">
+  <div class="sheet-h intro-h"><span class="spacer"></span><button class="btn ghost" id="introSkip">דלג</button></div>
+  <div class="intro-track" id="introTrack">
+    <section class="intro-s">
+      <div class="intro-art art-cam" aria-hidden="true"><div class="ia-paper"><span></span><span></span><span></span><span></span></div><div class="ia-dot"><svg class="ic"><use href="#i-cam"/></svg></div></div>
+      <h2>מצלמים דף</h2>
+      <p>דף עבודה, הזמנה או כל מסמך. גם PDF, Word או טקסט שמדביקים.</p>
+    </section>
+    <section class="intro-s">
+      <div class="intro-art" aria-hidden="true"><div class="ia-paper big"><span class="nq"><span class="nq-v">הַצְּבִי חַי</span><span class="nq-b">הצבי חי</span></span><span class="nq"><span class="nq-v">בֶּהָרִים</span><span class="nq-b">בהרים</span></span></div></div>
+      <h2>הניקוד נכנס על הדף</h2>
+      <p>על האותיות עצמן, באותו עיצוב בדיוק. הגופן, הצבעים והתמונות נשארים.</p>
+    </section>
+    <section class="intro-s">
+      <div class="intro-art" aria-hidden="true"><div class="ia-check"><b>גּוּרְיוֹן</b><span class="on">גּוּרְיוֹן</span><span>גּוּרִיּוֹן</span></div><div class="ia-share"><svg class="ic"><use href="#i-share"/></svg></div></div>
+      <h2>בודקים ומשתפים</h2>
+      <p>רק המילים שסומנו בצהוב צריכות מבט. אחר כך שולחים לוואטסאפ במגע אחד.</p>
+    </section>
+  </div>
+  <div class="intro-foot">
+    <div class="intro-dots" id="introDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <button class="btn primary big" id="introNext">הבא</button>
+    <button class="btn ghost hidden" id="introStart">להתחיל</button>
+  </div>
+</div>
+
+<div class="sheet hidden" id="setSheet" role="dialog" aria-modal="true" aria-labelledby="setT">
+  <div class="sheet-h"><i class="grip" aria-hidden="true"></i><h2 id="setT">הגדרות</h2><button class="ib" data-close aria-label="סגירה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-b">
+    <label class="set-row"><span><b>מצב כהה</b></span><input type="checkbox" class="sw" id="darkSw"></label>
+    <div class="set-row col add-only"><b>כתיב</b><div class="seg full" id="spellApp" role="group" aria-label="כתיב"><button data-v="male" class="on">מלא, כמו במקור</button><button data-v="haser">חסר, כמו בספרים</button></div></div>
+    <button class="set-row inst-btn hidden" id="instSet"><span><b>התקנת האפליקציה</b><small><span class="mob">פתיחה מהירה מהמסך הראשי</span><span class="desk">נפתחת בחלון משלה, כמו תוכנה</span></small></span><svg class="ic"><use href="#i-next"/></svg></button>
+    <button class="set-row" id="setShare"><span><b>שיתוף נקודה</b><small>לשלוח למורה או לחבר</small></span><svg class="ic"><use href="#i-share"/></svg></button>
+    <button class="set-row" id="setRecent"><span><b>המסמכים שלי</b><small><span class="mob">שמורים רק בטלפון הזה</span><span class="desk">שמורים רק במחשב הזה</span></small></span><svg class="ic"><use href="#i-next"/></svg></button>
+    <a class="set-row" id="setFeedback" href="https://yonidev.dev/contact" target="_blank" rel="noopener"><span><b>משוב ודיווח על תקלה</b><small>נפתח באתר של YoniDev</small></span><svg class="ic"><use href="#i-next"/></svg></a>
+    <p class="set-about">חינם ובלי הרשמה. הקובץ עצמו נשאר <span class="mob">בטלפון</span><span class="desk">במחשב</span>, ורק הטקסט נשלח לניקוד ב-<a href="https://nakdan.dicta.org.il" target="_blank" rel="noopener">Dicta</a>. בסריקות, תמונת העמוד נשלחת לזיהוי טקסט ב-Google ואינה נשמרת.</p>
+    <nav class="legal" aria-label="מידע על האתר"><a href="/privacy" target="_blank">פרטיות</a><a href="/terms" target="_blank">תנאי שימוש</a><a href="/accessibility" target="_blank">נגישות</a></nav>
+    <a class="by" href="https://yonidev.dev" target="_blank" rel="noopener" aria-label="YoniDev by STARTOP, פתיחת האתר של YoniDev"><img class="l" src="brand/yonidev.svg" alt=""><img class="d" src="brand/yonidev-light.svg" alt=""><span class="by-s" dir="ltr">by <img class="l" src="brand/startop.svg" alt=""><img class="d" src="brand/startop-light.svg" alt=""></span></a>
+  </div>
+</div>
+
+<div class="sheet hidden" id="instSheet" role="dialog" aria-modal="true" aria-labelledby="instT">
+  <div class="sheet-h"><i class="grip" aria-hidden="true"></i><span class="spacer"></span><button class="ib" data-close aria-label="סגירה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-b inst">
+    <div class="inst-head"><span class="inst-icon" aria-hidden="true"></span><div><h2 id="instT">נקודה על המסך שלך</h2><p>חינם, בלי הרשמה ובלי חנות אפליקציות</p></div></div>
+    <ul class="inst-list">
+      <li><span><svg class="ic"><use href="#i-bolt"/></svg></span>נפתחת מיד, בלי לחכות לטעינה</li>
+      <li class="mob"><span><svg class="ic"><use href="#i-cam"/></svg></span>לחיצה ארוכה על הסמל: ישר לצילום דף</li><li class="desk"><span><svg class="ic"><use href="#i-page"/></svg></span>בחלון משלה, מתפריט התחל או משורת המשימות</li>
+      <li><span><svg class="ic"><use href="#i-file"/></svg></span>המסמכים שמורים <span class="mob">בטלפון</span><span class="desk">במחשב</span>, גם בלי אינטרנט</li>
+    </ul>
+    <div class="inst-go" id="instGoBox"><button class="btn primary big" id="instGo">התקנה</button><button class="btn ghost" data-close>לא עכשיו</button></div>
+    <ol class="inst-steps hidden" id="instIos">
+      <li><i>1</i><span>לוחצים על <svg class="ic" role="img" aria-label="כפתור השיתוף"><use href="#i-share"/></svg> שיתוף, בתחתית הדפדפן או לידה בכתובת</span></li>
+      <li><i>2</i><span>גוללים ובוחרים <b>"הוספה למסך הבית"</b></span></li>
+      <li><i>3</i><span>לוחצים <b>"הוסף"</b>, והסמל של נקודה יופיע במסך הבית</span></li>
+    </ol>
+    <ol class="inst-steps hidden" id="instOther">
+      <li><i>1</i><span>פותחים את תפריט הדפדפן <b>(⋮)</b></span></li>
+      <li><i>2</i><span>בוחרים <b>"התקנת אפליקציה"</b> או <b>"הוספה למסך הבית"</b></span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="sheet hidden" id="camSheet" role="dialog" aria-modal="true" aria-labelledby="camT">
+  <div class="sheet-h"><i class="grip" aria-hidden="true"></i><span class="spacer"></span><button class="ib" data-close aria-label="סגירה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-b cam-b">
+    <button class="cam-go" id="camGo" aria-labelledby="camT"><svg class="ic"><use href="#i-cam"/></svg></button>
+    <h2 id="camT">צילום דף</h2>
+    <p>מצלמים ישר מלמעלה, באור טוב. הניקוד ייכנס על האותיות עצמן.</p>
+  </div>
+</div>
+
+<div class="sheet full hidden" id="doneSheet" role="dialog" aria-modal="true" aria-labelledby="dnT">
+  <div class="sheet-h"><button class="btn ghost dn-back" data-close><svg class="ic"><use href="#i-prev"/></svg>לדף</button><span class="spacer"></span></div>
+  <div class="sheet-b done">
+    <span class="done-dot big"><svg class="ic"><use href="#i-check"/></svg></span>
+    <h2 id="dnT"></h2>
+    <p id="dnS"></p>
+    <div class="dn-prev" id="dnPrev" aria-hidden="true"></div>
+    <div class="dn-acts">
+      <button class="btn primary big" id="dnShare"><svg class="ic"><use href="#i-share"/></svg>שיתוף</button>
+      <div class="dn-two"><button class="btn big" id="dnSave"><svg class="ic"><use href="#i-down"/></svg>שמירה בטלפון</button><button class="btn big" id="dnCopy"><svg class="ic"><use href="#i-copy"/></svg>העתקת הטקסט</button></div>
+      <button class="linkish" id="dnMore">בפורמט אחר</button>
+      <button class="btn big dn-new" id="dnNew"><svg class="ic"><use href="#i-plus"/></svg>מסמך חדש</button>
+      <button class="dn-inst inst-btn hidden" id="instDone"><span class="inst-icon sm" aria-hidden="true"></span><span><b>להתקין את נקודה?</b><small>בפעם הבאה היא תיפתח מיד</small></span><svg class="ic"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- the color picker: the picture's own colors first, then a clean palette, then any color -->
+<div class="sheet hidden" id="colSheet" role="dialog" aria-modal="true" aria-labelledby="colT">
+  <div class="sheet-h"><i class="grip" aria-hidden="true"></i><h2 id="colT">צבע</h2><button class="ib" data-close aria-label="סגירה"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-b col-b">
+    <div class="col-sec" id="colPicSec"><h3>מהתמונה</h3><div class="swatches" id="colPic"></div></div>
+    <div class="col-sec hidden" id="colRecSec"><h3>אחרונים</h3><div class="swatches" id="colRec"></div></div>
+    <div class="col-sec"><h3>צבעים</h3><div class="swatches" id="colPal"></div></div>
+    <div class="col-sec"><h3>צבע אחר</h3>
+      <div class="col-custom">
+        <span class="col-prev" id="colPrev"></span>
+        <div class="col-sliders">
+          <input type="range" class="col-hue" id="colHue" min="0" max="360" value="40" aria-label="גוון">
+          <input type="range" class="col-tone" id="colTone" min="8" max="92" value="50" aria-label="בהירות">
+        </div>
+        <input type="text" class="col-hex" id="colHex" dir="ltr" maxlength="7" spellcheck="false" aria-label="קוד הצבע">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- menus -->
+<div class="menu hidden" id="exMenu" role="menu" aria-label="אפשרויות הורדה">
+  <button id="altDl" role="menuitem"><svg class="ic"><use href="#i-page"/></svg><span><b id="altT"></b><small id="altS"></small></span></button>
+  <button id="wordDl" role="menuitem"><svg class="ic"><use href="#i-nikud"/></svg><span><b>הורדה כקובץ Word</b><small data-off="הטקסט בלי ניקוד, להמשך עריכה">הטקסט המנוקד, להמשך עריכה</small></span></button>
+  <button id="copyBtn" role="menuitem"><svg class="ic"><use href="#i-copy"/></svg><span><b data-off="העתקת הטקסט בלי ניקוד">העתקת הטקסט המנוקד</b><small>ברצף אחד, להדבקה בוורד או בוואטסאפ</small></span></button>
+  <button id="txtDl" role="menuitem"><svg class="ic"><use href="#i-text"/></svg><span><b>הורדה כקובץ טקסט</b><small data-off="כל הטקסט בלי ניקוד, בלי העיצוב">כל הטקסט המנוקד, בלי העיצוב</small></span></button>
+  <div class="menu-field"><label for="oName">שם הקובץ</label><div class="row-name"><input type="text" id="oName" dir="rtl"><span id="oExt">.pdf</span></div></div>
+</div>
+<div class="menu hidden" id="fMenu" role="menu" aria-label="פעולות על השורה"></div>
+<div class="scrim hidden" id="scrim"></div>
+
+<dialog id="ask">
+  <form method="dialog">
+    <h3 id="askT"></h3>
+    <p id="askB"></p>
+    <div class="ask-row"><button class="btn" value="cancel">ביטול</button><button class="btn primary" id="askOk" value="ok"></button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<canvas class="cv-lens hidden" id="cvLoupe" aria-hidden="true"></canvas>
+
+<script src="js/track.js?v=2"></script>
+<script src="js/ocr-layout.js?v=5"></script>
+<script src="js/overlay.js?v=4"></script>
+<script src="js/app.js?v=19"></script>
+<script src="js/color.js?v=2"></script>
+<script src="js/canvas.js?v=10"></script>
+<script src="js/home.js?v=9"></script>
+<script src="js/shot.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* The site's plain pages: privacy, terms, accessibility. Colors and type come from app.css. */
+html,body{height:auto;overflow:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.skip{position:absolute;inset-inline-start:16px;top:-60px;padding:10px 16px;background:var(--surface);color:var(--ink);border-radius:var(--r)}
+.skip:focus{top:12px}
+.info-top{background:#111;color:#fff}
+.info-top a{display:inline-flex;align-items:center;gap:10px;min-height:56px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.info-top a:focus-visible{outline-color:#fff}
+.info-top img{width:28px;height:28px}
+.info-top div,.info,.info-foot{max-width:720px;margin:0 auto;padding-inline:20px}
+.info{padding-block:32px 40px;line-height:1.75;font-size:16px}
+.info h1{font-size:30px;line-height:1.3;font-weight:700;margin-bottom:4px}
+.info h2{font-size:19px;font-weight:600;margin:30px 0 6px}
+.info p,.info ul{margin:0 0 12px}
+.info ul{padding-inline-start:22px;list-style:disc}
+.info li{margin-bottom:6px}
+.info a,.info-foot a{color:inherit;text-underline-offset:3px}
+.info .when{color:var(--muted);font-size:14px;margin-bottom:22px}
+.info .short{padding:16px 18px;border-radius:var(--r-lg);background:var(--amber-t);margin-bottom:8px}
+.info-foot{display:flex;flex-wrap:wrap;gap:8px 22px;padding-block:18px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
